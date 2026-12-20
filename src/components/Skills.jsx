@@ -1,187 +1,193 @@
-/* eslint-disable */
 import { motion } from "framer-motion";
+import { FiCode, FiSmartphone, FiLayers, FiZap } from "react-icons/fi";
 import {
   FaReact,
   FaNodeJs,
   FaGitAlt,
   FaGithub,
-  FaTools,
-  FaCode,
-  FaCheckCircle,
-  FaMobileAlt,
-  FaDatabase,
-  FaLayerGroup,
-  FaBolt,
+  FaJsSquare,
+  FaHtml5,
+  FaCss3Alt,
 } from "react-icons/fa";
 import {
+  SiNextdotjs,
+  SiTypescript,
   SiRedux,
   SiTailwindcss,
-  SiTypescript,
-  SiNextdotjs,
-  SiExpress,
   SiMongodb,
+  SiExpress,
   SiPostman,
   SiMui,
   SiShadcnui,
   SiReactquery,
+  SiFirebase,
+  SiFramer,
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 
-const skillCategories = [
+const marqueeItems = [
+  { name: "React", icon: FaReact, color: "#61DAFB" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", lightColor: "#111111" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "React Native", icon: TbBrandReactNative, color: "#61DAFB" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
+  { name: "Redux", icon: SiRedux, color: "#9B72CF" },
+  { name: "Express.js", icon: SiExpress, color: "#a1a1aa", lightColor: "#27272a" },
+  { name: "Node.js", icon: FaNodeJs, color: "#68A063" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "React Query", icon: SiReactquery, color: "#FF4154" },
+];
+
+// Categorized Stack Matrix (exact karandev.in screenshot 4 structure)
+const stackCategories = [
   {
-    title: "Frontend & Web Architecture",
-    icon: FaLayerGroup,
-    badgeColor: "text-cyan-400 border-cyan-500/20 bg-cyan-500/10",
-    skills: [
-      { name: "React.js", level: "Expert", icon: <FaReact />, glowColor: "group-hover:text-cyan-400 group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" },
-      { name: "Next.js", level: "Expert", icon: <SiNextdotjs />, glowColor: "group-hover:text-white group-hover:border-white/40 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]" },
-      { name: "TypeScript", level: "Advanced", icon: <SiTypescript />, glowColor: "group-hover:text-blue-400 group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]" },
-      { name: "Redux Toolkit", level: "Advanced", icon: <SiRedux />, glowColor: "group-hover:text-purple-400 group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]" },
-      { name: "React Query", level: "Advanced", icon: <SiReactquery />, glowColor: "group-hover:text-rose-400 group-hover:border-rose-500/40 group-hover:shadow-[0_0_30px_rgba(244,63,94,0.15)]" },
-      { name: "Tailwind CSS", level: "Expert", icon: <SiTailwindcss />, glowColor: "group-hover:text-teal-400 group-hover:border-teal-500/40 group-hover:shadow-[0_0_30px_rgba(20,184,166,0.15)]" },
-      { name: "Material UI", level: "Intermediate", icon: <SiMui />, glowColor: "group-hover:text-blue-400 group-hover:border-blue-500/40 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.15)]" },
-      { name: "Shadcn UI", level: "Advanced", icon: <SiShadcnui />, glowColor: "group-hover:text-white group-hover:border-white/40 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]" },
+    index: "01",
+    label: "Language",
+    items: [
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "JavaScript", icon: FaJsSquare, color: "#F7DF1E" },
     ],
   },
   {
-    title: "Mobile App Development",
-    icon: FaMobileAlt,
-    badgeColor: "text-purple-400 border-purple-500/20 bg-purple-500/10",
-    skills: [
-      { name: "React Native", level: "Advanced", icon: <TbBrandReactNative />, glowColor: "group-hover:text-cyan-400 group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]" },
-      { name: "iOS & Android Build", level: "Production", icon: <FaMobileAlt />, glowColor: "group-hover:text-purple-400 group-hover:border-purple-500/40 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]" },
+    index: "02",
+    label: "Frontend",
+    items: [
+      { name: "HTML", icon: FaHtml5, color: "#E34F26" },
+      { name: "CSS", icon: FaCss3Alt, color: "#264DE4" },
+      { name: "React.js", icon: FaReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#e4e4e7", lightColor: "#111111" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
     ],
   },
   {
-    title: "Backend & Databases",
-    icon: FaDatabase,
-    badgeColor: "text-emerald-400 border-emerald-500/20 bg-emerald-500/10",
-    skills: [
-      { name: "Node.js", level: "Intermediate", icon: <FaNodeJs />, glowColor: "group-hover:text-emerald-400 group-hover:border-emerald-500/40 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.15)]" },
-      { name: "Express.js", level: "Intermediate", icon: <SiExpress />, glowColor: "group-hover:text-zinc-200 group-hover:border-white/40 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]" },
-      { name: "MongoDB", level: "Intermediate", icon: <SiMongodb />, glowColor: "group-hover:text-green-400 group-hover:border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.15)]" },
+    index: "03",
+    label: "Mobile",
+    items: [
+      { name: "React Native", icon: TbBrandReactNative, color: "#61DAFB" },
+      { name: "iOS & Android", icon: FiSmartphone, color: "#a78bfa" },
     ],
   },
   {
-    title: "Developer Tools & Workflow",
-    icon: FaTools,
-    badgeColor: "text-amber-400 border-amber-500/20 bg-amber-500/10",
-    skills: [
-      { name: "Git", level: "Expert", icon: <FaGitAlt />, glowColor: "group-hover:text-orange-400 group-hover:border-orange-500/40 group-hover:shadow-[0_0_30px_rgba(249,115,22,0.15)]" },
-      { name: "GitHub", level: "Expert", icon: <FaGithub />, glowColor: "group-hover:text-zinc-200 group-hover:border-white/40 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]" },
-      { name: "Postman", level: "Advanced", icon: <SiPostman />, glowColor: "group-hover:text-orange-400 group-hover:border-orange-500/40 group-hover:shadow-[0_0_30px_rgba(249,115,22,0.15)]" },
+    index: "04",
+    label: "State & Data",
+    items: [
+      { name: "Redux Toolkit", icon: SiRedux, color: "#9B72CF" },
+      { name: "React Query", icon: SiReactquery, color: "#FF4154" },
+      { name: "REST APIs", icon: FiZap, color: "#34d399" },
+    ],
+  },
+  {
+    index: "05",
+    label: "Backend & DB",
+    items: [
+      { name: "Node.js", icon: FaNodeJs, color: "#68A063" },
+      { name: "Express.js", icon: SiExpress, color: "#a1a1aa", lightColor: "#27272a" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
+    ],
+  },
+  {
+    index: "06",
+    label: "UI Libraries",
+    items: [
+      { name: "shadcn/ui", icon: SiShadcnui, color: "#e4e4e7", lightColor: "#18181b" },
+      { name: "Material UI", icon: SiMui, color: "#007FFF" },
+      { name: "Framer Motion", icon: SiFramer, color: "#f472b6" },
+    ],
+  },
+  {
+    index: "07",
+    label: "Tools & Workflow",
+    items: [
+      { name: "Git", icon: FaGitAlt, color: "#F05032" },
+      { name: "GitHub", icon: FaGithub, color: "#e4e4e7", lightColor: "#18181b" },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
+      { name: "Responsive UI", icon: FiLayers, color: "#60a5fa" },
     ],
   },
 ];
 
-const Skills = () => {
+const Skills = ({ theme = "dark" }) => {
+  const repeated = [...marqueeItems, ...marqueeItems];
+
   return (
-    <section id="skills" className="relative py-32 px-6 bg-[#050505] overflow-hidden">
-      {/* Background Lighting & Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-1/3 left-10 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-10 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none" />
+    <section
+      id="skills"
+      className="py-14 border-t border-zinc-200/80 dark:border-white/[0.08] px-2 sm:px-4"
+    >
+      {/* Heading: exact mohanx.in `</> Tech Stack` style */}
+      <div className="flex items-center gap-2.5 mb-7">
+        <FiCode className="text-zinc-500 dark:text-zinc-400" size={22} />
+        <h2 className="text-3xl sm:text-4xl font-serif italic text-zinc-900 dark:text-white tracking-tight">
+          Tech Stack
+        </h2>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 text-left"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/20 bg-blue-500/10 backdrop-blur-md text-blue-400 text-sm font-medium mb-6">
-            <FaTools className="text-xs" />
-            <span>Technical Arsenal & Proficiency</span>
-          </div>
-
-          <h2 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-tight max-w-4xl">
-            Technologies I Use To <br />
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              Engine Production Apps
-            </span>
-          </h2>
-        </motion.div>
-
-        {/* Skill Category Cards */}
-        <div className="space-y-12 mb-16">
-          {skillCategories.map((category, catIndex) => {
-            const CategoryIcon = category.icon;
+      {/* Smooth Infinite Pill Marquee (mohanx.in screenshot 1) */}
+      <div className="marquee-track mask-fade-x overflow-hidden py-2 mb-10">
+        <div className="flex w-max gap-3 animate-marquee">
+          {repeated.map((item, idx) => {
+            const Icon = item.icon;
+            const iconColor =
+              theme === "light" && item.lightColor ? item.lightColor : item.color;
             return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-                className="rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] backdrop-blur-2xl p-8 md:p-10 hover:border-blue-500/30 transition-all duration-500"
+              <div
+                key={`${item.name}-${idx}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] text-sm font-medium text-zinc-700 dark:text-zinc-200 whitespace-nowrap hover:border-zinc-400 dark:hover:border-white/25 transition-colors"
               >
-                {/* Category Header */}
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className={`p-2.5 rounded-xl border ${category.badgeColor}`}>
-                      <CategoryIcon className="text-lg" />
-                    </div>
-                    <h3 className="text-2xl font-extrabold text-white tracking-tight">
-                      {category.title}
-                    </h3>
-                  </div>
-
-                  <span className="px-3.5 py-1 rounded-full border border-white/10 bg-white/5 text-zinc-400 text-xs font-semibold">
-                    {category.skills.length} Technologies
-                  </span>
-                </div>
-
-                {/* Skills Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-5">
-                  {category.skills.map((skill) => (
-                    <motion.div
-                      key={skill.name}
-                      whileHover={{ y: -6, scale: 1.02 }}
-                      transition={{ duration: 0.3 }}
-                      className={`group relative rounded-2xl border border-white/10 bg-black/40 backdrop-blur-xl p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-300 ${skill.glowColor}`}
-                    >
-                      <div className="text-3xl sm:text-4xl text-zinc-300 group-hover:scale-110 transition-transform duration-300">
-                        {skill.icon}
-                      </div>
-
-                      <div className="text-center">
-                        <h4 className="text-xs sm:text-sm font-bold text-zinc-200 group-hover:text-white transition-colors">
-                          {skill.name}
-                        </h4>
-                        <span className="text-[10px] text-zinc-400 font-medium block mt-0.5">
-                          {skill.level}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Core Capability Highlights Footer */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-white/10">
-          {[
-            { label: "Sub-Second Page Load", icon: FaBolt, color: "text-amber-400" },
-            { label: "Strict Type Safety", icon: FaCheckCircle, color: "text-blue-400" },
-            { label: "60 FPS Mobile Touch UI", icon: FaMobileAlt, color: "text-purple-400" },
-            { label: "Predictable State Sync", icon: FaLayerGroup, color: "text-cyan-400" },
-          ].map((item, idx) => {
-            const ItemIcon = item.icon;
-            return (
-              <div key={idx} className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] flex items-center gap-3">
-                <ItemIcon className={`${item.color} shrink-0 text-base`} />
-                <span className="text-xs font-semibold text-zinc-300">{item.label}</span>
+                <Icon size={16} style={{ color: iconColor }} />
+                <span>{item.name}</span>
               </div>
             );
           })}
         </div>
-
       </div>
+
+      {/* Categorized Stack Matrix (karandev.in screenshot 4) */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="border-t border-zinc-200 dark:border-white/[0.08] divide-y divide-zinc-200 dark:divide-white/[0.08]"
+      >
+        {stackCategories.map((cat) => (
+          <div
+            key={cat.index}
+            className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 py-4 items-start sm:items-center"
+          >
+            {/* Left index + label */}
+            <div className="sm:col-span-4 flex items-center gap-3">
+              <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-600 tabular-nums">
+                {cat.index}
+              </span>
+              <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                {cat.label}
+              </span>
+            </div>
+
+            {/* Right bordered tech chips */}
+            <div className="sm:col-span-8 flex flex-wrap gap-2">
+              {cat.items.map((item) => {
+                const Icon = item.icon;
+                const iconColor =
+                  theme === "light" && item.lightColor
+                    ? item.lightColor
+                    : item.color;
+                return (
+                  <span
+                    key={item.name}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] border border-zinc-200 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.025] text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25 hover:text-zinc-900 dark:hover:text-white transition-all cursor-default"
+                  >
+                    <Icon size={13} style={{ color: iconColor }} />
+                    <span>{item.name}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </motion.div>
     </section>
   );
 };

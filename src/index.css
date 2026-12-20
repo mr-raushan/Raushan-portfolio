@@ -2,21 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-[#fafafa] text-zinc-900 dark:bg-[#0a0a0a] dark:text-zinc-100 transition-colors duration-300 overflow-x-hidden;
+  }
 }
 
-/* Custom scrollbar for Skills section */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
+/* Dotted editorial grid background inspired by karandev.in */
+.bg-dotted-grid {
+  background-image: radial-gradient(circle, rgba(24, 24, 27, 0.13) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+
+.dark .bg-dotted-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
+
+/* Blueprint square grid for project preview cards inspired by mohanx.in */
+.bg-blueprint-grid {
+  background-color: #f8f8f6;
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle dashed editorial underline links/keywords */
+.editorial-underline {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(113, 113, 122, 0.55);
+}
+
+.dark .editorial-underline {
+  text-decoration-color: rgba(161, 161, 170, 0.5);
+}
+
+.editorial-underline:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+/* Pause marquee on hover */
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Pixel-crisp rendering for the rabbit companion */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Edge fade masks for marquee */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
   background: transparent;
 }
-.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #374151;
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
 }

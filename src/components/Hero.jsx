@@ -1,289 +1,367 @@
-/* eslint-disable */
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaArrowRight,
-  FaDownload,
-  FaBriefcase,
-  FaCode,
-  FaTerminal,
-  FaGithub,
-  FaLinkedin,
-  FaMapMarkerAlt,
-} from "react-icons/fa";
-import resume from "../assets/raushan.pdf";
+  FiArrowRight,
+  FiVolume2,
+  FiVolumeX,
+  FiZap,
+  FiFileText,
+  FiMail,
+} from "react-icons/fi";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { HiCheckBadge } from "react-icons/hi2";
+import { RiMapPin2Line } from "react-icons/ri";
+import heroBanner from "../assets/hero-banner.jpg";
 import landingPageAvatar from "../assets/landingPage_avatar.jpg";
+import resume from "../assets/raushan.pdf";
+import { playClickSound, playToggleSound } from "../utils/sound";
 
 const roles = [
+  "React Developer",
+  "Next.js Developer",
   "Frontend Developer",
-  "React.js Developer",
-  "Next.js Specialist",
-  "React Native Developer",
-  "Software Engineer",
+  "Web Developer",
 ];
 
-const TYPING_SPEED = 80;
-const PAUSE_DURATION = 1400;
-
-const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
+const Hero = ({
+  rabbitEnabled,
+  onToggleRabbit,
+  soundEnabled,
+  onToggleSound,
+}) => {
+  const [roleIdx, setRoleIdx] = useState(0);
 
   useEffect(() => {
-    let timeout;
-
-    if (typing) {
-      if (displayed.length < roles[roleIndex].length) {
-        timeout = setTimeout(() => {
-          setDisplayed(roles[roleIndex].slice(0, displayed.length + 1));
-        }, TYPING_SPEED);
-      } else {
-        timeout = setTimeout(() => setTyping(false), PAUSE_DURATION);
-      }
-    } else {
-      if (displayed.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayed(roles[roleIndex].slice(0, displayed.length - 1));
-        }, TYPING_SPEED / 2);
-      } else {
-        setTyping(true);
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayed, typing, roleIndex]);
+    const interval = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % roles.length);
+    }, 2400);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen bg-[#050505] overflow-hidden text-white pt-28 pb-20 flex items-center justify-center"
-    >
-      {/* Background Grid Pattern & Ambient Gradients */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-      {/* Glowing Ambient Radial Orbs */}
-      <div className="absolute top-1/4 left-10 w-[550px] h-[550px] bg-blue-600/15 rounded-full blur-[150px] pointer-events-none animate-pulse" />
-      <div className="absolute bottom-1/4 right-10 w-[550px] h-[550px] bg-purple-600/15 rounded-full blur-[150px] pointer-events-none animate-pulse" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-indigo-500/10 rounded-full blur-[180px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-          {/* ================= LEFT SIDE ================= */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-7 flex flex-col justify-center"
-          >
-            {/* Top Availability & Location Badge */}
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 backdrop-blur-xl shadow-[0_0_20px_rgba(16,185,129,0.15)]">
-                <div className="relative flex h-2.5 w-2.5">
-                  <span className="absolute h-full w-full rounded-full bg-emerald-400 animate-ping opacity-75" />
-                  <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                </div>
-                <span className="text-xs md:text-sm font-semibold text-emerald-300">
-                  Available for Work
-                </span>
-              </div>
-
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs text-zinc-400">
-                <FaMapMarkerAlt className="text-blue-400" />
-                <span>New Delhi</span>
-              </div>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight">
-              Hi, I'm{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent drop-shadow-sm">
-                Raushan
-              </span>
-            </h1>
-
-            {/* Interactive Terminal Pill */}
-            <div className="mt-6 p-4 rounded-2xl bg-black/60 border border-white/15 backdrop-blur-xl shadow-xl max-w-xl">
-              <div className="flex items-center gap-2 pb-2.5 border-b border-white/10 text-xs text-zinc-400 font-mono">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 text-zinc-400">developer.config.ts</span>
-              </div>
-              <div className="mt-3 flex items-center gap-3 font-mono text-sm sm:text-base">
-                <span className="text-purple-400 font-bold">const</span>
-                <span className="text-blue-400">role</span>
-                <span className="text-white">=</span>
-                <span className="text-emerald-300 font-bold">"{displayed}"</span>
-                <span className="w-2 h-5 bg-blue-400 animate-pulse rounded-full" />
-              </div>
-            </div>
-
-            {/* Short Bio */}
-            <p className="mt-6 text-base md:text-lg text-zinc-300 leading-relaxed max-w-2xl font-normal">
-              Software Engineer at <span className="text-white font-semibold underline decoration-blue-500/50 underline-offset-4">Where U Elevate</span>. Specializing in architecting high-performance React & Next.js web applications, cross-platform mobile apps with React Native, and enterprise UI systems.
-            </p>
-
-            {/* Buttons & Socials */}
-            <div className="flex items-center gap-4 mt-8 flex-wrap">
-              <a
-                href="#projects"
-                className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 font-semibold text-white shadow-[0_0_30px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.55)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300"
-              >
-                <span>View Projects</span>
-                <FaArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
-              </a>
-
-              <a
-                href={resume}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-xl font-medium text-zinc-200 hover:text-white hover:bg-white/10 hover:border-white/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-              >
-                <FaDownload className="text-blue-400" />
-                <span>Resume</span>
-              </a>
-
-              <div className="flex items-center gap-2.5 ml-0 sm:ml-2">
-                <a
-                  href="https://github.com/mr-raushan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-12 h-12 rounded-2xl border border-white/10 bg-white/5 flex items-center justify-center text-zinc-300 hover:text-white hover:border-blue-500/40 hover:bg-blue-500/10 transition-all duration-300"
-                  aria-label="GitHub Profile"
-                >
-                  <FaGithub className="text-xl" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/mr-raushan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-12 h-12 rounded-2xl border border-white/10 bg-white/5 flex items-center justify-center text-zinc-300 hover:text-white hover:border-blue-500/40 hover:bg-blue-500/10 transition-all duration-300"
-                  aria-label="LinkedIn Profile"
-                >
-                  <FaLinkedin className="text-xl" />
-                </a>
-              </div>
-            </div>
-
-            {/* Glassmorphic Metric Stat Cards */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-12 pt-8 border-t border-white/10 max-w-xl">
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <span className="text-2xl sm:text-3xl font-black text-white bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">
-                  1+ Yrs
-                </span>
-                <span className="text-xs text-zinc-400 mt-1 block font-medium">Software Engineer</span>
-              </div>
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <span className="text-2xl sm:text-3xl font-black text-white bg-gradient-to-r from-purple-400 to-pink-300 bg-clip-text text-transparent">
-                  4 Web
-                </span>
-                <span className="text-xs text-zinc-400 mt-1 block font-medium">Production Apps</span>
-              </div>
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                <span className="text-2xl sm:text-3xl font-black text-white bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
-                  1 Mobile
-                </span>
-                <span className="text-xs text-zinc-400 mt-1 block font-medium">React Native App</span>
-              </div>
-            </div>
-
-            {/* Tech Stack Pills */}
-            <div className="mt-8">
-              <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block mb-3">
-                Core Stack
-              </span>
-              <div className="flex gap-2 flex-wrap">
-                {["React.js", "Next.js", "TypeScript", "React Native", "Tailwind CSS", "Redux"].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3.5 py-1.5 text-xs rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md text-zinc-300 font-medium hover:text-white hover:border-blue-500/40 hover:bg-blue-500/10 transition-all duration-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================= RIGHT SIDE ================= */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center items-center relative"
-          >
-            <div className="relative group w-full max-w-[420px] sm:max-w-[460px]">
-
-              {/* Animated Outer Gradient Halo */}
-              <div className="absolute -inset-1.5 rounded-[42px] bg-gradient-to-r from-blue-600 via-cyan-400 to-purple-600 opacity-40 blur-2xl group-hover:opacity-75 transition-opacity duration-700 pointer-events-none" />
-
-              {/* Main Avatar Frame */}
-              <motion.div
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.4 }}
-                className="relative rounded-[40px] border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-2xl p-4 sm:p-5 shadow-[0_0_90px_rgba(59,130,246,0.18)] overflow-hidden"
-              >
-                <img
-                  src={landingPageAvatar}
-                  alt="Raushan Kumar"
-                  className="w-full h-[420px] sm:h-[500px] rounded-[30px] object-cover object-center shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-
-                {/* Floating Badge 1: Top-Left Company Role */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                  className="absolute top-8 left-8 px-4 py-2.5 rounded-2xl border border-white/20 bg-black/70 backdrop-blur-xl flex items-center gap-3 shadow-xl"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                    <FaBriefcase className="text-sm" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">Company</div>
-                    <div className="text-xs font-bold text-white">Where U Elevate</div>
-                  </div>
-                </motion.div>
-
-                {/* Floating Badge 2: Top-Right Stack Badge */}
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7, duration: 0.6 }}
-                  className="absolute top-8 right-8 px-3.5 py-2 rounded-2xl border border-white/20 bg-black/70 backdrop-blur-xl flex items-center gap-2 shadow-xl text-xs font-bold text-cyan-300"
-                >
-                  <FaCode className="text-blue-400" />
-                  <span>React / React Native</span>
-                </motion.div>
-
-                {/* Floating Badge 3: Bottom Banner */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.9, duration: 0.6 }}
-                  className="absolute bottom-8 left-8 right-8 p-3.5 rounded-2xl border border-white/20 bg-black/80 backdrop-blur-xl flex items-center justify-between shadow-2xl"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
-                    <div>
-                      <div className="text-xs font-bold text-white">Production Ready</div>
-                      <div className="text-[10px] text-zinc-400">Web & Mobile Architect</div>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 text-[11px] font-bold border border-blue-500/30">
-                    SaaS & Mobile
-                  </span>
-                </motion.div>
-              </motion.div>
-
-            </div>
-          </motion.div>
-
+    <section id="hero" className="pt-6 sm:pt-8 pb-8">
+      {/* Banner Container */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="relative"
+      >
+        <div className="relative h-40 sm:h-48 md:h-52 w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.09] bg-zinc-900">
+          <img
+            src={heroBanner}
+            alt="Atmospheric developer banner"
+            className="w-full h-full object-cover object-center scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 font-mono text-[10px] text-zinc-200 flex items-center gap-1.5">
+            <RiMapPin2Line size={11} className="text-amber-400" />
+            <span>New Delhi, India</span>
+          </div>
         </div>
-      </div>
+
+        {/* Handwritten "HIRE ME" curved arrow annotation */}
+        <div className="hidden sm:flex flex-col items-center absolute -left-16 md:-left-20 bottom-[-28px] select-none pointer-events-none">
+          <span className="font-hand text-lg font-semibold tracking-wide text-zinc-500 dark:text-zinc-400 -rotate-12">
+            HIRE ME
+          </span>
+          <svg
+            width="44"
+            height="48"
+            viewBox="0 0 44 48"
+            fill="none"
+            className="text-zinc-400 dark:text-zinc-500 ml-5 -mt-1"
+          >
+            <path
+              d="M8 4C6 22 14 34 36 40"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M29 33L37 40L27 43"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
+        {/* Overlapping Avatar + Utility Buttons + Status Pill */}
+        <div className="flex flex-wrap items-end justify-between gap-4 px-2 sm:px-4 -mt-14 sm:-mt-16 relative z-10">
+          <div className="flex items-end gap-3">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              transition={{ type: "spring", stiffness: 320, damping: 20 }}
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-[#fafafa] dark:border-[#0a0a0a] bg-[#f1f0eb] dark:bg-[#e9e8e3] overflow-hidden shadow-xl ring-1 ring-zinc-300/70 dark:ring-white/15 shrink-0"
+            >
+              <img
+                src={landingPageAvatar}
+                alt="Raushan Kumar avatar"
+                className="w-full h-full object-cover object-top scale-125 translate-y-2"
+              />
+            </motion.div>
+
+            {/* Mini circular utility toggles right beside avatar */}
+            <div className="flex items-center gap-2 pb-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playToggleSound(soundEnabled, !rabbitEnabled);
+                  onToggleRabbit();
+                }}
+                title={
+                  rabbitEnabled
+                    ? "Running rabbit is active (click to pause)"
+                    : "Show running rabbit"
+                }
+                aria-label={rabbitEnabled ? "Disable rabbit pet" : "Enable rabbit pet"}
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${rabbitEnabled
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                    : "border-zinc-300 dark:border-white/[0.12] bg-white dark:bg-zinc-900/90 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                  }`}
+              >
+                <FiZap size={14} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playToggleSound(true, !soundEnabled);
+                  onToggleSound();
+                }}
+                title={soundEnabled ? "Sound FX on" : "Sound FX off"}
+                aria-label={soundEnabled ? "Mute sounds" : "Enable sounds"}
+                className="w-8 h-8 rounded-full border border-zinc-300 dark:border-white/[0.12] bg-white dark:bg-zinc-900/90 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              >
+                {soundEnabled ? <FiVolume2 size={14} /> : <FiVolumeX size={14} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Right-aligned green availability pill */}
+          <div className="pb-1.5">
+            <a
+              href="#contact"
+              onClick={() => playClickSound(soundEnabled)}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-white/90 dark:bg-zinc-900/90 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-emerald-500/50 transition-colors shadow-sm"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>Available for Work</span>
+            </a>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Name, Fixed Frontend Developer Role Box & Intro Copy */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+        className="mt-5 px-2 sm:px-4"
+      >
+        <h1 className="flex items-center gap-2.5 text-4xl sm:text-5xl font-serif italic tracking-tight text-zinc-900 dark:text-white leading-none">
+          <span>Raushan Kumar</span>
+          <HiCheckBadge
+            className="text-[#1d9bf0] text-2xl sm:text-[26px] shrink-0 mt-1"
+            aria-label="Verified"
+          />
+        </h1>
+
+        {/* Cycling Role Text inside Figma-style Selection Box */}
+        <div className="mt-3 flex flex-wrap items-center gap-y-2 text-lg sm:text-xl text-zinc-500 dark:text-zinc-400">
+          <span className="mr-2">I&apos;m a</span>
+          <span className="relative inline-flex items-center px-2.5 py-0.5 border border-[#3b82f6] text-zinc-900 dark:text-white font-semibold tracking-tight bg-blue-500/[0.06]">
+            <span className="absolute -top-1 -left-1 w-1.5 h-1.5 bg-white dark:bg-[#0a0a0a] border border-[#3b82f6]" />
+            <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-white dark:bg-[#0a0a0a] border border-[#3b82f6]" />
+            <span className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-white dark:bg-[#0a0a0a] border border-[#3b82f6]" />
+            <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-white dark:bg-[#0a0a0a] border border-[#3b82f6]" />
+            <span className="inline-flex overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roles[roleIdx]}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28 }}
+                  className="inline-block whitespace-nowrap"
+                >
+                  {roles[roleIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+        </div>
+
+        {/* Crisp "about me." copy — strictly Raushan's real work */}
+        <div className="mt-6 space-y-3.5 text-[15px] leading-[1.7] text-zinc-600 dark:text-zinc-400">
+          <p className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm tracking-tight">
+            about me.
+          </p>
+
+          <p>
+            Hey! I&apos;m{" "}
+            <strong className="text-zinc-900 dark:text-white font-semibold editorial-underline">
+              Raushan
+            </strong>{" "}
+            — a{" "}
+            <strong className="text-zinc-900 dark:text-white font-semibold">
+              Frontend Developer
+            </strong>{" "}
+            at{" "}
+            <strong className="text-zinc-900 dark:text-white font-semibold">
+              Where U Elevate
+            </strong>{" "}
+            with{" "}
+            <strong className="text-zinc-900 dark:text-white font-semibold">
+              1.5 yrs of experience
+            </strong>{" "}
+            working with{" "}
+            <span className="text-zinc-900 dark:text-zinc-200 font-medium">
+              React.js, Next.js, TypeScript
+            </span>{" "}
+            and{" "}
+            <span className="text-zinc-900 dark:text-zinc-200 font-medium">
+              React Native
+            </span>
+            .
+          </p>
+
+          <p>
+            Currently building a{" "}
+            <a
+              href="#projects"
+              onClick={() => playClickSound(soundEnabled)}
+              className="text-zinc-900 dark:text-zinc-100 font-medium editorial-underline"
+            >
+              WhatsApp AI Agent
+            </a>{" "}
+            for a client. Recently converted a website to{" "}
+            <a
+              href="#projects"
+              onClick={() => playClickSound(soundEnabled)}
+              className="text-zinc-900 dark:text-zinc-100 font-medium editorial-underline"
+            >
+              Next.js
+            </a>{" "}
+            — optimizing performance, achieving fast page load time, better user experience, and{" "}
+            <strong className="text-zinc-900 dark:text-white font-semibold">
+              100% SEO
+            </strong>
+            .
+          </p>
+
+          <p>
+            Get my formal resume{" "}
+            <a
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => playClickSound(soundEnabled)}
+              className="text-zinc-900 dark:text-white font-semibold editorial-underline"
+            >
+              here.
+            </a>
+          </p>
+        </div>
+
+        {/* Action CTAs */}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#contact"
+            onClick={() => playClickSound(soundEnabled)}
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-medium shadow-sm transition-all duration-200 active:scale-[0.98]"
+          >
+            <span>Get in touch</span>
+            <FiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+          </a>
+
+          <a
+            href={resume}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => playClickSound(soundEnabled)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/[0.14] bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.09] text-zinc-800 dark:text-zinc-200 text-sm font-medium transition-all duration-200 active:scale-[0.98]"
+          >
+            <FiFileText size={15} className="text-zinc-500 dark:text-zinc-400" />
+            <span>Resume</span>
+          </a>
+        </div>
+
+        {/* Clean Monochrome Social Row */}
+        <div className="mt-6 flex items-center gap-5 text-zinc-500 dark:text-zinc-400">
+          <a
+            href="https://github.com/mr-raushan"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            onClick={() => playClickSound(soundEnabled)}
+            className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+          >
+            <FaGithub size={20} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/raushan-kumar-ba0a28273/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            onClick={() => playClickSound(soundEnabled)}
+            className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+          >
+            <FaLinkedin size={20} />
+          </a>
+          <a
+            href="mailto:kraushan9056@gmail.com"
+            aria-label="Email"
+            title="kraushan9056@gmail.com"
+            onClick={() => playClickSound(soundEnabled)}
+            className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+          >
+            <FiMail size={20} />
+          </a>
+        </div>
+
+        {/* Compact Currently Building Strip */}
+        <div className="mt-6 flex items-center justify-between gap-4 px-4 py-3 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/75 dark:bg-white/[0.025]">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <div className="flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+                <span className="w-[2.5px] h-2 bg-emerald-500 rounded-full animate-pulse" />
+                <span
+                  className="w-[2.5px] h-3.5 bg-emerald-500 rounded-full animate-pulse"
+                  style={{ animationDelay: "180ms" }}
+                />
+                <span
+                  className="w-[2.5px] h-2.5 bg-emerald-500 rounded-full animate-pulse"
+                  style={{ animationDelay: "360ms" }}
+                />
+              </div>
+            </div>
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                Currently building
+              </div>
+              <div className="text-sm font-semibold text-zinc-900 dark:text-white truncate">
+                WhatsApp AI Agent
+              </div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+                Client Project · In Progress
+              </div>
+            </div>
+          </div>
+
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 font-mono text-[11px] text-emerald-700 dark:text-emerald-400 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Building
+          </span>
+        </div>
+      </motion.div>
     </section>
   );
 };

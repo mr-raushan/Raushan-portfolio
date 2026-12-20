@@ -1,38 +1,30 @@
-/* eslint-disable */
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  FaLinkedin,
-  FaGithub,
-  FaEnvelope,
-  FaLocationDot,
-  FaPaperPlane,
-  FaClock,
-  FaUser,
-  FaMessage,
-} from "react-icons/fa6";
+import { FiMail, FiMapPin, FiClock, FiSend, FiArrowUpRight } from "react-icons/fi";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { playClickSound } from "../utils/sound";
 
-const Contact = () => {
+const Contact = ({ soundEnabled }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
-
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    playClickSound(soundEnabled);
     setIsSubmitting(true);
-    setStatus("Sending message...");
+    setStatus({ type: "pending", text: "Sending message..." });
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -51,238 +43,206 @@ const Contact = () => {
       const result = await response.json();
 
       if (result.success) {
-        setStatus("✅ Message sent successfully! I will reply soon.");
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
+        setStatus({
+          type: "success",
+          text: "Message sent! I'll get back to you within 12 hours.",
         });
+        setFormData({ name: "", email: "", message: "" });
       } else {
-        setStatus("❌ Something went wrong. Please email directly.");
+        setStatus({
+          type: "error",
+          text: "Something went wrong. Please email me directly.",
+        });
       }
     } catch {
-      setStatus("❌ Failed to send message. Please try again.");
+      setStatus({
+        type: "error",
+        text: "Failed to send message. Please try again.",
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative py-32 px-6 bg-[#050505] overflow-hidden">
-      {/* Background Lighting & Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-1/4 left-10 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 text-left"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/20 bg-blue-500/10 backdrop-blur-md text-blue-400 text-sm font-medium mb-6">
-            <FaPaperPlane className="text-xs" />
-            <span>Get In Touch • Available For Work</span>
-          </div>
-
-          <h2 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-tight max-w-4xl">
-            Let's Build Something <br />
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              Extraordinary Together
-            </span>
+    <section
+      id="contact"
+      className="py-14 border-t border-zinc-200/80 dark:border-white/[0.08] px-2 sm:px-4"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="flex items-center gap-2.5 mb-3">
+          <FiMail className="text-zinc-500 dark:text-zinc-400" size={20} />
+          <h2 className="text-3xl sm:text-4xl font-serif italic text-zinc-900 dark:text-white tracking-tight">
+            Get in touch
           </h2>
-        </motion.div>
-
-        {/* Contact Layout */}
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* Left Info Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] backdrop-blur-2xl p-8 md:p-10 flex flex-col justify-between hover:border-blue-500/40 transition-all duration-500"
-          >
-            <div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold w-fit mb-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Open for Engineering Roles & Projects</span>
-              </div>
-
-              <h3 className="text-3xl font-extrabold text-white tracking-tight mb-4">
-                Have a Project in Mind?
-              </h3>
-
-              <p className="text-zinc-300 leading-relaxed text-base mb-8">
-                I engineer production-grade web apps, Next.js platforms, and React Native mobile applications. Whether you have a job opportunity, freelance build, or technical query, feel free to drop a message!
-              </p>
-
-              {/* Direct Info List */}
-              <div className="space-y-5 pt-6 border-t border-white/10">
-                <a
-                  href="mailto:kraushan9056@gmail.com"
-                  className="flex items-center gap-4 group p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-blue-500/40 hover:bg-white/[0.04] transition-all"
-                >
-                  <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400 text-lg group-hover:scale-110 transition-transform">
-                    <FaEnvelope />
-                  </div>
-                  <div>
-                    <span className="text-[11px] text-zinc-400 font-medium uppercase tracking-wider block">Direct Email</span>
-                    <span className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">kraushan9056@gmail.com</span>
-                  </div>
-                </a>
-
-                <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                  <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400 text-lg">
-                    <FaLocationDot />
-                  </div>
-                  <div>
-                    <span className="text-[11px] text-zinc-400 font-medium uppercase tracking-wider block">Location</span>
-                    <span className="text-sm font-semibold text-white">New Delhi, India <span className="text-zinc-400 text-xs">(IST • GMT +5:30)</span></span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                  <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 text-lg">
-                    <FaClock />
-                  </div>
-                  <div>
-                    <span className="text-[11px] text-zinc-400 font-medium uppercase tracking-wider block">Turnaround Time</span>
-                    <span className="text-sm font-semibold text-white">Response within &lt; 12 Hours</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Hub Links */}
-            <div className="pt-8 border-t border-white/10 mt-8">
-              <span className="text-xs uppercase font-bold text-zinc-400 tracking-wider block mb-4">
-                Connect Across Platforms
-              </span>
-              <div className="flex gap-4">
-                <a
-                  href="https://github.com/mr-raushan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-white/10 bg-white/[0.03] text-white font-medium hover:border-white/30 hover:bg-white/[0.08] transition-all text-sm"
-                >
-                  <FaGithub className="text-lg" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/raushan-kumar-ba0a28273/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-blue-500/20 bg-blue-500/10 text-blue-400 font-medium hover:border-blue-500/40 hover:bg-blue-500/20 transition-all text-sm"
-                >
-                  <FaLinkedin className="text-lg" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Form Card */}
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] backdrop-blur-2xl p-8 md:p-10 flex flex-col justify-between hover:border-blue-500/30 transition-all duration-500"
-          >
-            <div>
-              <h3 className="text-2xl font-extrabold text-white tracking-tight mb-2">
-                Send a Direct Message
-              </h3>
-              <p className="text-zinc-400 text-sm mb-8">
-                Fill out the form below and I will get back to you shortly.
-              </p>
-
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                    Your Name
-                  </label>
-                  <div className="relative">
-                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm" />
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="e.g. Alex Johnson"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-11 pr-5 py-4 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-zinc-500 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                    Your Email Address
-                  </label>
-                  <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm" />
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="e.g. alex@company.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-11 pr-5 py-4 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-zinc-500 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-                    Project / Message Details
-                  </label>
-                  <div className="relative">
-                    <FaMessage className="absolute left-4 top-5 text-zinc-500 text-sm" />
-                    <textarea
-                      rows="5"
-                      name="message"
-                      placeholder="Tell me about your project, role, or collaboration ideas..."
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      className="w-full pl-11 pr-5 py-4 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-zinc-500 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 px-8 rounded-2xl bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 font-bold text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-3 text-base disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                <FaPaperPlane className={isSubmitting ? "animate-bounce" : ""} />
-                <span>{isSubmitting ? "Sending Message..." : "Send Message"}</span>
-              </button>
-
-              {status && (
-                <div className="mt-4 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-center text-xs font-medium text-zinc-300">
-                  {status}
-                </div>
-              )}
-            </div>
-          </motion.form>
-
         </div>
 
-      </div>
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl mb-8 leading-relaxed">
+          Open to frontend developer roles, freelance web &amp; mobile builds, or just a quick chat about frontend development.
+        </p>
+
+        <div className="grid md:grid-cols-12 gap-6 items-start">
+          {/* Direct details */}
+          <div className="md:col-span-5 space-y-3">
+            <a
+              href="mailto:kraushan9056@gmail.com"
+              className="group flex items-center justify-between p-4 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] hover:border-zinc-400 dark:hover:border-white/25 transition-colors"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <FiMail className="text-zinc-500 dark:text-zinc-400 shrink-0" size={16} />
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                    Email
+                  </div>
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                    kraushan9056@gmail.com
+                  </div>
+                </div>
+              </div>
+              <FiArrowUpRight className="text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white shrink-0" />
+            </a>
+
+            <div className="flex items-center gap-3 p-4 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02]">
+              <FiMapPin className="text-zinc-500 dark:text-zinc-400 shrink-0" size={16} />
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  Location
+                </div>
+                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  New Delhi, India{" "}
+                  <span className="font-mono text-[11px] text-zinc-500">IST</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-4 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02]">
+              <FiClock className="text-zinc-500 dark:text-zinc-400 shrink-0" size={16} />
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  Response time
+                </div>
+                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Usually within &lt; 12 hours
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <a
+                href="https://github.com/mr-raushan"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-white/25 transition-colors"
+              >
+                <FaGithub size={15} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/raushan-kumar-ba0a28273/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-white/25 transition-colors"
+              >
+                <FaLinkedin size={15} />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Minimal Message Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="md:col-span-7 p-5 sm:p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white/75 dark:bg-white/[0.02] space-y-4"
+          >
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mb-1.5"
+                >
+                  name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Alex Johnson"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0d0d0d] text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-[#2563eb] dark:focus:border-[#3b82f6] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mb-1.5"
+                >
+                  email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="alex@company.com"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0d0d0d] text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-[#2563eb] dark:focus:border-[#3b82f6] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mb-1.5"
+              >
+                message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                name="message"
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell me about your project or role..."
+                className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0d0d0d] text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-[#2563eb] dark:focus:border-[#3b82f6] transition-colors resize-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+            >
+              <FiSend size={14} />
+              <span>{isSubmitting ? "Sending..." : "Send message"}</span>
+            </button>
+
+            {status.text && (
+              <p
+                className={`text-xs font-mono pt-1 ${
+                  status.type === "success"
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : status.type === "error"
+                    ? "text-rose-600 dark:text-rose-400"
+                    : "text-zinc-500"
+                }`}
+              >
+                {status.text}
+              </p>
+            )}
+          </form>
+        </div>
+      </motion.div>
     </section>
   );
 };

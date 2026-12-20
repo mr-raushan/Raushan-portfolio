@@ -1,28 +1,20 @@
-/* eslint-disable */
 import { motion } from "framer-motion";
-import {
-  FaBriefcase,
-  FaBuilding,
-  FaCalendarAlt,
-  FaCheckCircle,
-  FaArrowRight,
-  FaCode,
-  FaRocket,
-} from "react-icons/fa";
+import { FiBriefcase, FiCalendar, FiMapPin } from "react-icons/fi";
 
 const experiences = [
   {
     number: "01",
-    role: "Software Engineer",
+    role: "Frontend Developer",
     company: "Where U Elevate",
     location: "India",
     duration: "Sep 2025 — Present",
-    status: "Current Role",
-    statusColor: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
+    current: true,
+    status: "Current",
     description:
-      "Engineered production-grade SaaS applications, enterprise administrative portals, and cross-platform mobile apps using React.js, Next.js, TypeScript, and React Native. Focused on frontend performance, robust state architecture, and sub-second core web vitals.",
+      "Built production-grade web applications, enterprise administrative portals, and cross-platform mobile apps using React.js, Next.js, TypeScript, and React Native. Focused on frontend performance, fast page load times, better user experience, and SEO.",
     achievements: [
-      "Architected scalable web applications and enterprise administrative control centers",
+      "Converted a website to Next.js — optimized performance, page load time, user experience & achieved 100% SEO",
+      "Built scalable web applications and enterprise administrative control centers",
       "Delivered cross-platform mobile features with push notification feeds & offline caching",
       "Optimized client state management & REST API integrations across production suites",
     ],
@@ -36,31 +28,14 @@ const experiences = [
       "Tailwind CSS",
     ],
   },
-  // {
-  //   number: "02",
-  //   role: "Frontend Developer Intern",
-  //   company: "Where U Elevate",
-  //   location: "India",
-  //   duration: "Sep 2025 — Dec 2025",
-  //   status: "Completed",
-  //   statusColor: "bg-blue-500/10 border-blue-500/20 text-blue-400",
-  //   description:
-  //     "Developed high-conversion landing pages, interactive dashboard modules, user authentication flows, and reusable UI component libraries. Collaborated closely with senior developers and product designers.",
-  //   achievements: [
-  //     "Built responsive dashboard modules & secure authentication workflows",
-  //     "Created modular component library decreasing UI development turnaround time",
-  //     "Ensured pixel-perfect responsive fidelity across desktop, tablet, and mobile screens",
-  //   ],
-  //   tech: ["React.js", "TypeScript", "Tailwind CSS", "JavaScript", "REST APIs"],
-  // },
   {
     number: "02",
     role: "Frontend Developer Intern",
     company: "Digital Guruji",
     location: "India",
     duration: "2025",
+    current: false,
     status: "Completed",
-    statusColor: "bg-purple-500/10 border-purple-500/20 text-purple-400",
     description:
       "Built responsive corporate websites and promotional landing pages using HTML5, CSS3, and JavaScript. Improved page load speeds and collaborated on frontend UI bug resolution.",
     achievements: [
@@ -74,127 +49,95 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="relative py-32 px-6 bg-[#050505] overflow-hidden">
-      {/* Ambient background grid pattern and glowing lighting */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-1/4 left-10 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none" />
+    <section
+      id="experience"
+      className="py-14 border-t border-zinc-200/80 dark:border-white/[0.08] px-2 sm:px-4"
+    >
+      <div className="flex items-center gap-2.5 mb-8">
+        <FiBriefcase className="text-zinc-500 dark:text-zinc-400" size={20} />
+        <h2 className="text-3xl sm:text-4xl font-serif italic text-zinc-900 dark:text-white tracking-tight">
+          Experience
+        </h2>
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-24"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/20 bg-blue-500/10 backdrop-blur-md text-blue-400 text-sm font-medium mb-6">
-            <FaBriefcase className="text-xs" />
-            <span>Career Path & Experience</span>
-          </div>
-
-          <h2 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-tight max-w-4xl">
-            Engineering Products <br />
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              For Real-World Impact
-            </span>
-          </h2>
-        </motion.div>
-
-        {/* Experience Timeline Grid */}
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.number}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] backdrop-blur-2xl p-8 md:p-12 transition-all duration-500 hover:border-blue-500/40 hover:shadow-[0_0_50px_rgba(59,130,246,0.15)]"
-            >
-              <div className="grid lg:grid-cols-12 gap-8 items-start">
-
-                {/* Left Number & Node */}
-                <div className="lg:col-span-3 flex lg:flex-col justify-between items-start gap-4 pb-6 lg:pb-0 lg:border-r border-white/10 lg:pr-8">
-                  <div className="flex items-center gap-4">
-                    <span className="text-4xl md:text-6xl font-black bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                      {exp.number}
+      <div className="space-y-5">
+        {experiences.map((exp, idx) => (
+          <motion.article
+            key={exp.number}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: idx * 0.08 }}
+            className="p-5 sm:p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] hover:border-zinc-300 dark:hover:border-white/[0.18] transition-colors"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500 pt-1.5">
+                  {exp.number}
+                </span>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-white tracking-tight">
+                    {exp.role}
+                  </h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                      {exp.company}
                     </span>
-                    <span className={`px-3 py-1 rounded-full border text-xs font-semibold ${exp.statusColor}`}>
-                      {exp.status}
+                    <span className="inline-flex items-center gap-1">
+                      <FiMapPin size={11} />
+                      {exp.location}
                     </span>
-                  </div>
-
-                  <div className="space-y-2 mt-2">
-                    <div className="flex items-center gap-2 text-zinc-400 text-xs font-medium">
-                      <FaCalendarAlt className="text-blue-400" />
-                      <span>{exp.duration}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-zinc-400 text-xs font-medium">
-                      <FaBuilding className="text-purple-400" />
-                      <span>{exp.company}</span>
-                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                      <FiCalendar size={11} />
+                      {exp.duration}
+                    </span>
                   </div>
                 </div>
-
-                {/* Right Content */}
-                <div className="lg:col-span-9 flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                      <div>
-                        <h3 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight group-hover:text-blue-300 transition-colors">
-                          {exp.role}
-                        </h3>
-                        <p className="text-blue-400 font-semibold text-sm mt-1">
-                          {exp.company} <span className="text-zinc-500 font-normal">• {exp.location}</span>
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="text-zinc-300 leading-relaxed text-base md:text-lg mb-6 font-normal">
-                      {exp.description}
-                    </p>
-
-                    {/* Achievements */}
-                    <div className="space-y-2.5 mb-8">
-                      <span className="text-xs uppercase font-bold text-zinc-400 tracking-wider block mb-2">
-                        Key Responsibilities & Deliverables
-                      </span>
-                      {exp.achievements.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-3 text-zinc-300 text-sm md:text-base">
-                          <FaCheckCircle className="text-blue-400 mt-1 shrink-0 text-sm" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Tech Stack Pills */}
-                  <div className="pt-6 border-t border-white/10">
-                    <span className="text-xs uppercase font-bold text-zinc-400 tracking-wider block mb-3">
-                      Technologies & Tools
-                    </span>
-                    <div className="flex flex-wrap gap-2.5">
-                      {exp.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 text-xs font-medium hover:border-blue-500/40 hover:text-white transition-all duration-300"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                </div>
-
               </div>
-            </motion.div>
-          ))}
-        </div>
 
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                  exp.current
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                    : "border-zinc-200 dark:border-white/[0.1] bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400"
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    exp.current ? "bg-emerald-500 animate-pulse" : "bg-zinc-400"
+                  }`}
+                />
+                {exp.status}
+              </span>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {exp.description}
+            </p>
+
+            <ul className="mt-4 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
+              {exp.achievements.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="text-zinc-400 dark:text-zinc-600 font-mono text-xs mt-1">
+                    →
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 pt-4 border-t border-zinc-200/80 dark:border-white/[0.07] flex flex-wrap gap-1.5">
+              {exp.tech.map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-white/[0.09] bg-zinc-50 dark:bg-white/[0.03] font-mono text-[11px] text-zinc-600 dark:text-zinc-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
